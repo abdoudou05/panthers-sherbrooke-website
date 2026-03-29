@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panthers Sherbrooke — Le Standard du Basketball</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#04050A;--dark:#0D0E18;--card:#141520;--orange:#FF6B00;--navy:#1A2744;
+  --white:#FFFFFF;--gray:#8892A4;--border:#1E2235;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--orange);border-radius:2px}
+
+/* NAVBAR */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px;transition:all .3s}
+#nav.scrolled{background:rgba(4,5,10,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--orange)}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-logo img{height:64px;width:auto;object-fit:contain;filter:drop-shadow(0 0 12px rgba(255,107,0,.4))}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1}
+.nav-logo-text span:first-child{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--white);letter-spacing:2px}
+.nav-logo-text span:last-child{font-size:10px;color:var(--orange);letter-spacing:4px;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--orange);transition:width .3s}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{width:100%}
+.nav-social{display:flex;gap:16px;align-items:center}
+.nav-social a{color:var(--gray);transition:color .3s}
+.nav-social a:hover{color:var(--orange)}
+.nav-cta{background:var(--orange);color:var(--white);padding:10px 24px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all .3s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)}
+.nav-cta:hover{background:#FF8C33;transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--white);transition:all .3s}
+.mobile-menu{display:none;position:fixed;top:72px;left:0;right:0;background:rgba(4,5,10,.98);backdrop-filter:blur(20px);padding:32px 5%;z-index:999;border-top:1px solid var(--border)}
+.mobile-menu.open{display:flex;flex-direction:column;gap:20px}
+.mobile-menu a{color:var(--gray);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:12px 0;border-bottom:1px solid var(--border)}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:120px 5% 80px}
+.hero-canvas{position:absolute;inset:0;z-index:0}
+.hex-grid{position:absolute;inset:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='104' viewBox='0 0 60 104'%3E%3Cpath d='M30 2 L58 17 L58 47 L30 62 L2 47 L2 17 Z' fill='none' stroke='%23FF6B00' stroke-width='1'/%3E%3Cpath d='M30 52 L58 67 L58 97 L30 112 L2 97 L2 67 Z' fill='none' stroke='%23FF6B00' stroke-width='1'/%3E%3C/svg%3E");background-size:60px 104px}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.3);padding:8px 20px;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:32px}
+.hero-logo{height:180px;width:auto;margin:0 auto 40px;display:block;filter:drop-shadow(0 0 40px rgba(255,107,0,.5));animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,10vw,120px);line-height:.9;letter-spacing:2px;margin-bottom:24px}
+.hero-title .line1{display:block;color:var(--white)}
+.hero-title .line2{display:block;background:linear-gradient(135deg,var(--orange),#FF8C33);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:16px;color:var(--gray);max-width:560px;margin:0 auto 40px;line-height:1.7}
+.hero-sub strong{color:var(--white)}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--orange);color:var(--white);padding:16px 36px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all .3s;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%)}
+.btn-primary:hover{background:#FF8C33;transform:translateY(-2px);box-shadow:0 8px 32px rgba(255,107,0,.4)}
+.btn-secondary{background:transparent;color:var(--white);padding:16px 36px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border:1px solid var(--border);transition:all .3s;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%)}
+.btn-secondary:hover{border-color:var(--orange);color:var(--orange)}
+.hero-hashtag{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--gray);letter-spacing:4px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hero-hashtag::after{content:'';width:1px;height:40px;background:linear-gradient(var(--orange),transparent)}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--orange);padding:14px 0;overflow:hidden}
+.marquee-track{display:flex;gap:0;animation:marquee 25s linear infinite;white-space:nowrap}
+.marquee-track span{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:4px;padding:0 40px;color:var(--white)}
+.marquee-track span.dot{color:rgba(255,255,255,.5);padding:0}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* STATS */
+.stats-section{background:var(--dark);padding:60px 5%;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);max-width:1100px;margin:0 auto}
+.stat-item{background:var(--dark);padding:40px 32px;text-align:center}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:64px;color:var(--orange);line-height:1;display:block}
+.stat-label{font-size:11px;color:var(--gray);letter-spacing:3px;text-transform:uppercase;margin-top:8px;display:block}
+
+/* SECTIONS */
+section{padding:100px 5%}
+.section-label{font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--orange);display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.section-label::before{content:'';width:32px;height:1px;background:var(--orange)}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,72px);line-height:.95;margin-bottom:20px}
+.section-title em{color:var(--orange);font-style:normal}
+.section-sub{font-size:16px;color:var(--gray);max-width:560px;line-height:1.7}
+
+/* ABOUT */
+#about{background:var(--bg)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1200px;margin:0 auto}
+.about-left{}
+.values-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.value-card{background:var(--card);border:1px solid var(--border);padding:24px;position:relative;overflow:hidden;transition:all .3s}
+.value-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--orange);transform:scaleY(0);transition:transform .3s;transform-origin:bottom}
+.value-card:hover::before{transform:scaleY(1)}
+.value-card:hover{border-color:rgba(255,107,0,.3);transform:translateY(-2px)}
+.value-icon{width:32px;height:32px;margin-bottom:12px;color:var(--orange)}
+.value-title{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white);margin-bottom:8px}
+.value-text{font-size:13px;color:var(--gray);line-height:1.6}
+.about-right{display:flex;flex-direction:column;gap:24px}
+.about-card{background:var(--card);border:1px solid var(--border);padding:32px;transition:all .3s}
+.about-card:hover{border-color:rgba(255,107,0,.3);transform:translateX(4px)}
+.about-card-icon{width:40px;height:40px;margin-bottom:16px;color:var(--orange)}
+.about-card-title{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:12px}
+.about-card-text{font-size:14px;color:var(--gray);line-height:1.7}
+
+/* PROGRAMMES */
+#programmes{background:var(--dark)}
+.prog-header{text-align:center;max-width:700px;margin:0 auto 64px}
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1200px;margin:0 auto}
+.prog-card{background:var(--card);border:1px solid var(--border);padding:40px 32px;position:relative;overflow:hidden;transition:all .4s;cursor:default}
+.prog-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,107,0,.05),transparent);opacity:0;transition:opacity .3s}
+.prog-card:hover{border-color:rgba(255,107,0,.4);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.prog-card:hover::after{opacity:1}
+.prog-tag{display:inline-block;background:rgba(255,107,0,.15);color:var(--orange);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:6px 14px;margin-bottom:24px;border:1px solid rgba(255,107,0,.3)}
+.prog-icon{width:48px;height:48px;margin-bottom:20px;color:var(--orange)}
+.prog-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;margin-bottom:16px}
+.prog-price{display:inline-block;background:var(--orange);color:var(--white);font-size:12px;font-weight:700;letter-spacing:1px;padding:8px 16px;margin:16px 0;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%)}
+.prog-text{font-size:14px;color:var(--gray);line-height:1.7;margin-bottom:20px}
+.prog-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.prog-list li{font-size:13px;color:var(--gray);display:flex;align-items:flex-start;gap:10px;line-height:1.5}
+.prog-list li::before{content:'';width:6px;height:6px;background:var(--orange);border-radius:50%;margin-top:6px;flex-shrink:0}
+
+/* TEAM */
+#team{background:var(--bg)}
+.team-header{text-align:center;max-width:700px;margin:0 auto 64px}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1200px;margin:0 auto}
+.staff-card{background:var(--card);border:1px solid var(--border);overflow:hidden;transition:all .4s;cursor:default;position:relative}
+.staff-card:hover{border-color:rgba(255,107,0,.4);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.staff-photo{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;display:block;filter:grayscale(20%);transition:filter .3s}
+.staff-card:hover .staff-photo{filter:grayscale(0%)}
+.staff-photo-placeholder{width:100%;aspect-ratio:3/4;background:var(--dark);display:flex;align-items:center;justify-content:center}
+.staff-info{padding:20px}
+.staff-role{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:6px}
+.staff-name{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;margin-bottom:12px}
+.staff-bio{font-size:12px;color:var(--gray);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .4s}
+.staff-card:hover .staff-bio{max-height:200px}
+.staff-corner{position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 40px 40px 0;border-color:transparent var(--orange) transparent transparent;transition:all .3s}
+
+/* CASCADES */
+#partner{background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.partner-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.partner-logo-wrap{display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--border);padding:48px;aspect-ratio:16/9}
+.partner-logo-wrap img{max-width:240px;max-height:100px;object-fit:contain;filter:brightness(0) invert(1);opacity:.9}
+.partner-text .section-title{font-size:clamp(32px,4vw,52px)}
+.partner-text p{font-size:15px;color:var(--gray);line-height:1.8;margin-top:20px}
+
+/* SPONSORS */
+#sponsors{background:var(--bg)}
+.sponsors-header{text-align:center;max-width:600px;margin:0 auto 56px}
+.sponsors-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);max-width:1100px;margin:0 auto;border:1px solid var(--border)}
+.sponsor-item{background:var(--dark);padding:40px 32px;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.sponsor-item:hover{background:var(--card)}
+.sponsor-item img{max-width:140px;max-height:60px;object-fit:contain;filter:brightness(0) invert(1);opacity:.5;transition:opacity .3s}
+.sponsor-item:hover img{opacity:1}
+
+/* CONTACT */
+#contact{background:var(--dark)}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;max-width:1100px;margin:0 auto;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:32px}
+.contact-item{display:flex;gap:20px;align-items:flex-start}
+.contact-icon{width:40px;height:40px;background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--orange)}
+.contact-item-label{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:6px}
+.contact-item-val{font-size:15px;color:var(--white)}
+.contact-item-val a{color:var(--white);text-decoration:none;transition:color .3s}
+.contact-item-val a:hover{color:var(--orange)}
+.social-links{display:flex;gap:12px;margin-top:8px}
+.social-link{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);padding:10px 20px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gray);text-decoration:none;transition:all .3s}
+.social-link:hover{border-color:var(--orange);color:var(--orange)}
+.social-link svg{width:16px;height:16px}
+.contact-form{display:flex;flex-direction:column;gap:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-group label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray)}
+.form-group input,.form-group select,.form-group textarea{background:var(--card);border:1px solid var(--border);color:var(--white);padding:14px 16px;font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color .3s;-webkit-appearance:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--orange)}
+.form-group select{cursor:pointer}
+.form-group select option{background:var(--dark)}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-submit{background:var(--orange);color:var(--white);border:none;padding:16px 40px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);align-self:flex-start}
+.form-submit:hover{background:#FF8C33;transform:translateY(-2px)}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:60px 5% 32px}
+.footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;max-width:1200px;margin:0 auto 48px}
+.footer-brand img{height:56px;margin-bottom:16px;filter:drop-shadow(0 0 8px rgba(255,107,0,.3))}
+.footer-brand p{font-size:13px;color:var(--gray);line-height:1.7;max-width:280px;margin-top:12px}
+.footer-col-title{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{font-size:13px;color:var(--gray);text-decoration:none;transition:color .3s}
+.footer-col ul li a:hover{color:var(--white)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto}
+.footer-copy{font-size:12px;color:var(--gray)}
+.footer-social{display:flex;gap:16px}
+.footer-social a{color:var(--gray);transition:color .3s}
+.footer-social a:hover{color:var(--orange)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* TILT */
+.tilt{transform-style:preserve-3d;transition:transform .1s}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr;gap:48px}
+  .partner-inner{grid-template-columns:1fr;gap:40px}
+  .contact-inner{grid-template-columns:1fr;gap:48px}
+  .footer-inner{grid-template-columns:1fr 1fr;gap:32px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .nav-links,.nav-social,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .prog-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .sponsors-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-inner{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .hero-title{font-size:clamp(48px,12vw,80px)}
+}
+@media(max-width:480px){
+  .team-grid{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <img src="assets/logos/panthers_logo_new.png" alt="Panthers Sherbrooke">
+    <div class="nav-logo-text">
+      <span>Panthers</span>
+      <span>Sherbrooke</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">À Propos</a></li>
+    <li><a href="#programmes">Programmes</a></li>
+    <li><a href="#team">Équipe</a></li>
+    <li><a href="#sponsors">Commanditaires</a></li>
+  </ul>
+  <div class="nav-social">
+    <a href="https://www.facebook.com/profile.php?id=61574513832133" target="_blank" aria-label="Facebook">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/pantherssherbrooke/" target="_blank" aria-label="Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+    <a href="#contact" class="nav-cta">Nous Joindre</a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">À Propos</a>
+  <a href="#programmes" onclick="toggleMenu()">Programmes</a>
+  <a href="#team" onclick="toggleMenu()">Équipe</a>
+  <a href="#sponsors" onclick="toggleMenu()">Commanditaires</a>
+  <a href="#contact" onclick="toggleMenu()">Nous Joindre</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hex-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 2c1.85 0 3.57.5 5.05 1.38L3.38 17.05A7.95 7.95 0 014 12a8 8 0 018-8zm0 16a7.95 7.95 0 01-5.05-1.38L20.62 6.95A7.95 7.95 0 0120 12a8 8 0 01-8 8z" fill="white"/></svg>
+      Club de Basket-Ball · Sherbrooke · OBNL
+    </div>
+    <img src="assets/logos/panthers_logo_new.png" alt="Panthers Sherbrooke" class="hero-logo">
+    <h1 class="hero-title">
+      <span class="line1">Le Standard</span>
+      <span class="line2">du Basketball</span>
+    </h1>
+    <p class="hero-sub">Programme d'élite pour jeunes athlètes de la région de Sherbrooke — <strong>développement structuré</strong>, encadrement professionnel, <strong>compétition nord-américaine</strong>.</p>
+    <div class="hero-btns">
+      <a href="#programmes" class="btn-primary">Nos Programmes</a>
+      <a href="#team" class="btn-secondary">Notre Équipe</a>
+    </div>
+  </div>
+  <div class="hero-hashtag">#LeStandard</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>#LeStandard</span><span class="dot">·</span>
+    <span>Panthers Sherbrooke</span><span class="dot">·</span>
+    <span>Développement d'Élite</span><span class="dot">·</span>
+    <span>Zero Gravity Basketball</span><span class="dot">·</span>
+    <span>Compétition Nord-Américaine</span><span class="dot">·</span>
+    <span>#LeStandard</span><span class="dot">·</span>
+    <span>Panthers Sherbrooke</span><span class="dot">·</span>
+    <span>Développement d'Élite</span><span class="dot">·</span>
+    <span>Zero Gravity Basketball</span><span class="dot">·</span>
+    <span>Compétition Nord-Américaine</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <span class="stat-num" data-target="3">0</span>
+      <span class="stat-label">Programmes</span>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:.1s">
+      <span class="stat-num" data-target="8">0</span>
+      <span class="stat-label">Entraîneurs</span>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:.2s">
+      <span class="stat-num" data-target="1">0</span>
+      <span class="stat-label">Standard</span>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:.3s">
+      <span class="stat-num" data-target="2025">0</span>
+      <span class="stat-label">Fondé en</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-left reveal-left">
+      <div class="section-label">À Propos des Panthers</div>
+      <h2 class="section-title">Bâtir <em>l'Excellence,</em><br>Un Athlète<br>à la Fois</h2>
+      <p class="section-sub">Notre mission est d'offrir aux jeunes athlètes de Sherbrooke un environnement de développement structuré, exigeant et axé sur l'excellence.</p>
+      <div class="values-grid">
+        <div class="value-card tilt">
+          <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <div class="value-title">Excellence</div>
+          <div class="value-text">Haut niveau de performance et d'effort, sur le terrain et en dehors.</div>
+        </div>
+        <div class="value-card tilt">
+          <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div class="value-title">Discipline</div>
+          <div class="value-text">Travail constant, rigueur et développement des athlètes.</div>
+        </div>
+        <div class="value-card tilt">
+          <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          <div class="value-title">Respect</div>
+          <div class="value-text">Environnement où le respect des coéquipiers et entraîneurs est essentiel.</div>
+        </div>
+        <div class="value-card tilt">
+          <svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <div class="value-title">Développement</div>
+          <div class="value-text">Chaque athlète a le potentiel de progresser grâce à un encadrement adapté.</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-right reveal-right">
+      <div class="about-card tilt">
+        <svg class="about-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div class="about-card-title">Notre Mission</div>
+        <div class="about-card-text">Panthers Basketball vise à retenir les talents de la région en offrant un encadrement professionnel, des entraînements de qualité et des opportunités de compétition en Amérique du Nord. Nous formons des joueurs complets — techniquement, physiquement et mentalement — tout en favorisant la discipline, le respect, la persévérance et l'appartenance à la ville de Sherbrooke.</div>
+      </div>
+      <div class="about-card tilt">
+        <svg class="about-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        <div class="about-card-title">Notre Équipe</div>
+        <div class="about-card-text">Panthers Basketball s'appuie sur une équipe d'entraîneurs et de collaborateurs profondément engagés dans le développement des jeunes athlètes. Nos entraîneurs proviennent du milieu secondaire et collégial, apportant une expertise solide et une expérience pratique du terrain.</div>
+      </div>
+      <div class="about-card tilt">
+        <svg class="about-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <div class="about-card-title">Nos Valeurs</div>
+        <div class="about-card-text">Excellence, discipline, respect et développement — quatre piliers qui guident chaque décision, chaque entraînement et chaque interaction au sein du programme Panthers Basketball.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMMES -->
+<section id="programmes">
+  <div class="prog-header reveal">
+    <div class="section-label">Nos Programmes</div>
+    <h2 class="section-title">Propulser <em>Chaque Athlète</em></h2>
+    <p class="section-sub">Des programmes conçus pour propulser chaque athlète vers son plein potentiel.</p>
+  </div>
+  <div class="prog-grid">
+    <div class="prog-card tilt reveal" style="transition-delay:.1s">
+      <div class="prog-tag">Compétition</div>
+      <svg class="prog-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 2c1.85 0 3.57.5 5.05 1.38L3.38 17.05A7.95 7.95 0 014 12a8 8 0 018-8zm0 16a7.95 7.95 0 01-5.05-1.38L20.62 6.95A7.95 7.95 0 0120 12a8 8 0 01-8 8z"/></svg>
+      <h3 class="prog-title">Équipes Panthers Select</h3>
+      <p class="prog-text"><strong style="color:var(--orange)">Zero Gravity (ZG)</strong> est l'une des organisations les plus reconnues en Amérique du Nord dans le basketball de développement et de compétition.</p>
+      <ul class="prog-list">
+        <li>Ligues et tournois Zero Gravity</li>
+        <li>Compétition nord-américaine de haut niveau</li>
+        <li>Exposition maximale pour les athlètes</li>
+        <li>Contextes favorisant l'apprentissage et la confiance</li>
+      </ul>
+    </div>
+    <div class="prog-card tilt reveal" style="transition-delay:.2s">
+      <div class="prog-tag">Développement Individuel</div>
+      <svg class="prog-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14M15.54 8.46a5 5 0 010 7.07M8.46 8.46a5 5 0 000 7.07"/></svg>
+      <h3 class="prog-title">Séances de Développement</h3>
+      <div class="prog-price">350 $ + taxes · 26 séances de 1h30</div>
+      <p class="prog-text">Programme d'encadrement personnalisé et ciblé pour chaque athlète souhaitant accélérer sa progression. Encadré par <strong style="color:var(--orange)">Nathan Lévesque</strong>.</p>
+      <ul class="prog-list">
+        <li>Perfectionnement du tir — mécanique, constance, efficacité</li>
+        <li>Développement du dribble et création offensive</li>
+        <li>Lecture du jeu et prise de décision</li>
+        <li>Situations avec opposition transférables aux matchs</li>
+      </ul>
+    </div>
+    <div class="prog-card tilt reveal" style="transition-delay:.3s">
+      <div class="prog-tag">Tournois</div>
+      <svg class="prog-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 21h8M12 17v4M17 3H7l-2 7h14l-2-7z"/><path d="M5 10s0 7 7 7 7-7 7-7"/></svg>
+      <h3 class="prog-title">Tournois au Québec</h3>
+      <p class="prog-text">Nous sommes en <strong style="color:var(--orange)">processus d'analyse et de sélection des tournois au Québec</strong> afin d'identifier ceux qui correspondent le mieux à notre vision.</p>
+      <ul class="prog-list">
+        <li>Sélection rigoureuse basée sur le niveau de compétition</li>
+        <li>Qualité de l'organisation évaluée</li>
+        <li>Pertinence pour la progression des athlètes</li>
+        <li>Annonce des tournois retenus à venir</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="team-header reveal">
+    <div class="section-label">Notre Équipe</div>
+    <h2 class="section-title">Les Bâtisseurs <em>du Standard</em></h2>
+    <p class="section-sub">Entraîneurs, coordonnateurs et préparateurs physiques — une équipe unie par une même vision d'excellence.</p>
+  </div>
+  <div class="team-grid">
+    <div class="staff-card tilt reveal" style="transition-delay:.05s">
+      <div class="staff-corner"></div>
+      <img class="staff-photo" src="assets/staff/nathan_levesque.jpeg" alt="Nathan Lévesque" loading="lazy">
+      <div class="staff-info">
+        <div class="staff-role">Directeur Général</div>
+        <div class="staff-name">Nathan Lévesque</div>
+        <div class="staff-bio">Fondateur du programme Panthers Basketball, Nathan est l'un des entraîneurs adjoints les plus jeunes au niveau collégial D1 et D2 au Québec et agit comme entraîneur-chef au Séminaire Salésien (JMD3).</div>
+      </div>
+    </div>
+    <div class="staff-card tilt reveal" style="transition-delay:.1s">
+      <div class="staff-corner"></div>
+      <img class="staff-photo" src="assets/staff/sebastien_labbe.jpeg" alt="Sébastien Labbé" loading="lazy">
+      <div class="staff-info">
+        <div class="staff-role">Coordonnateur</div>
+        <div class="staff-name">Sébastien Labbé</div>
+        <div class="staff-bio">Père de cinq enfants, titulaire d'un doctorat en physiologie et directeur général d'un consortium de centres de recherche clinique privés, Sébastien apporte une expertise exceptionnelle en gestion.</div>
+      </div>
+    </div>
+    <div class="staff-card tilt reveal" style="transition-delay:.15s">
+      <div class="staff-corner"></div>
+      <img class="staff-photo" src="assets/staff/raphael_dastous.jpeg" alt="Raphaël D'Astous" loading="lazy">
+      <div class="staff-info">
+        <div class="staff-role">Entraîneur</div>
+        <div class="staff-name">Raphaël D'Astous</div>
+        <div class="staff-bio">Joueur collégial D2, Raphaël est également entraîneur adjoint au Séminaire Salésien (JMD3). Médaillé de bronze au circuit provincial D2 (2024–2025).</div>
+      </div>
+    </div>
+    <div class="staff-card tilt reveal" style="transition-delay:.2s">
+      <div class="staff-corner"></div>
+      <img class="staff-photo" src="assets/staff/arouna_sylla.jpeg" alt="Arouna Sylla" loading="lazy">
+      <div class="staff-info">
+        <div class="staff-role">Entraîneur</div>
+        <div class="staff-name">Arouna Sylla</div>
+        <div class="staff-bio">Ancien joueur des Volontaires ainsi que de plusieurs clubs parisiens en France, Arouna évolue cette saison à titre d'assistant-entraîneur avec l'équipe D2 des Volontaires.</div>
+      </div>
+    </div>
+    <div class="staff-card tilt reveal" style="transition-delay:.25s">
+      <div class="staff-corner"></div>
+      <img class="staff-photo" src="assets/staff/florien_boulanger.jpeg" alt="Florien Boulanger" loading="lazy">
+      <div class="staff-info">
+        <div class="staff-role">Entraîneur</div>
+        <div class="staff-name">Florien Boulanger</div>
+        <div class="staff-bio">Entraîneur-chef de l'équipe JMD3 du Triolet, Florien possède un parcours riche au sein du basketball québécois, ayant évolué en juvénile AAA, Shawi Prep et collégial D2.</div>
+      </div>
+    </div>
+    <div class="staff-card tilt reveal" style="transition-delay:.3s">
+      <div class="staff-corner"></div>
+      <img class="staff-photo" src="assets/staff/fenvi_lemba.jpeg" alt="Fenvi Lemba" loading="lazy">
+      <div class="staff-info">
+        <div class="staff-role">Entraîneur</div>
+        <div class="staff-name">Fenvi Lemba</div>
+        <div class="staff-bio">Fenvi évolue comme joueur avec les Volontaires du Cégep de Sherbrooke en division 1 et poursuit parallèlement des études en soins préhospitaliers d'urgence.</div>
+      </div>
+    </div>
+    <div class="staff-card tilt reveal" style="transition-delay:.35s">
+      <div class="staff-corner"></div>
+      <img class="staff-photo" src="assets/staff/emile_arpin.jpeg" alt="Émile Arpin" loading="lazy">
+      <div class="staff-info">
+        <div class="staff-role">Préparation Physique</div>
+        <div class="staff-name">Émile Arpin</div>
+        <div class="staff-bio">Étudiant au baccalauréat en kinésiologie, Émile met son expertise au service du développement athlétique avec une attention particulière à la prévention des blessures.</div>
+      </div>
+    </div>
+    <div class="staff-card tilt reveal" style="transition-delay:.4s">
+      <div class="staff-corner"></div>
+      <div class="staff-photo-placeholder">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#3A3D52" stroke-width="1"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="staff-info">
+        <div class="staff-role">Préparation Physique</div>
+        <div class="staff-name">Simone Faure</div>
+        <div class="staff-bio">Étudiante au baccalauréat en kinésiologie, Simone se distingue par son intérêt pour la mobilité et la qualité du mouvement, l'optimisation des patrons moteurs et l'efficacité biomécanique.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNER -->
+<section id="partner">
+  <div class="partner-inner">
+    <div class="reveal-left">
+      <div class="partner-logo-wrap">
+        <img src="assets/sponsors/cascades_hires.png" alt="Cascades">
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="section-label">Partenaire Officiel</div>
+      <h2 class="section-title">Cascades<br>s'Associe aux <em>Panthers</em></h2>
+      <p>Les Panthers de Sherbrooke sont fiers d'annoncer que <strong>Cascades</strong> devient leur partenaire officiel. Ce partenariat témoigne de la confiance d'un acteur majeur de l'industrie envers notre vision et notre engagement envers l'excellence sportive à Sherbrooke.</p>
+      <p style="margin-top:16px;color:var(--gray);font-size:14px">Grâce à l'engagement de Cascades, les Panthers pourront continuer d'offrir un environnement structuré, formateur et ambitieux à leurs athlètes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SPONSORS -->
+<section id="sponsors">
+  <div class="sponsors-header reveal">
+    <div class="section-label">Commanditaires</div>
+    <h2 class="section-title">Nos <em>Partenaires</em></h2>
+    <p class="section-sub">Merci à nos commanditaires qui croient en notre mission et soutiennent le développement du basketball à Sherbrooke.</p>
+  </div>
+  <div class="sponsors-grid">
+    <div class="sponsor-item reveal"><img src="assets/sponsors/gsc_hires.jpeg" alt="GSC Communication"></div>
+    <div class="sponsor-item reveal" style="transition-delay:.1s"><img src="assets/sponsors/cote_hires.png" alt="Les Constructions Côté"></div>
+    <div class="sponsor-item reveal" style="transition-delay:.2s"><img src="assets/sponsors/stg_hires.png" alt="STG Carrier Logistique"></div>
+    <div class="sponsor-item reveal" style="transition-delay:.3s"><img src="assets/sponsors/sponsor_coke_canada.png" alt="Coke Canada Bottling"></div>
+    <div class="sponsor-item reveal" style="transition-delay:.1s"><img src="assets/sponsors/sponsor_camping_compton.png" alt="Camping Compton"></div>
+    <div class="sponsor-item reveal" style="transition-delay:.2s"><img src="assets/sponsors/sponsor_nissan.png" alt="Nissan Sherbrooke"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-label">Nous Joindre</div>
+      <h2 class="section-title reveal-left">Prêt à <em>Rejoindre</em><br>le Standard?</h2>
+      <p class="section-sub" style="margin-bottom:40px">Vous avez des questions sur nos programmes, vous souhaitez inscrire votre athlète ou devenir partenaire? Contactez-nous.</p>
+      <div class="contact-info">
+        <div class="contact-item reveal">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Adresse</div>
+            <div class="contact-item-val">Sherbrooke, Québec, Canada</div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Courriel</div>
+            <div class="contact-item-val"><a href="mailto:info@pantherssherbrooke.com">info@pantherssherbrooke.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-label">Réseaux Sociaux</div>
+            <div class="social-links">
+              <a href="https://www.facebook.com/profile.php?id=61574513832133" target="_blank" class="social-link">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                Facebook
+              </a>
+              <a href="https://www.instagram.com/pantherssherbrooke/" target="_blank" class="social-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                Instagram
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <form class="contact-form" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fn">Prénom</label>
+            <input type="text" id="fn" placeholder="Votre prénom">
+          </div>
+          <div class="form-group">
+            <label for="ln">Nom</label>
+            <input type="text" id="ln" placeholder="Votre nom">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="em">Courriel</label>
+          <input type="email" id="em" placeholder="votre@courriel.com">
+        </div>
+        <div class="form-group">
+          <label for="sj">Sujet</label>
+          <select id="sj">
+            <option value="">Choisir un sujet</option>
+            <option>Inscription au programme</option>
+            <option>Développement individuel</option>
+            <option>Équipes Select</option>
+            <option>Commandite / Partenariat</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="msg">Message</label>
+          <textarea id="msg" placeholder="Votre message..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Envoyer le Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/logos/panthers_logo_new.png" alt="Panthers Sherbrooke">
+      <p>Club de basketball d'élite basé à Sherbrooke, Québec. Développement structuré, encadrement professionnel et compétition nord-américaine.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Navigation</div>
+      <ul>
+        <li><a href="#about">À Propos</a></li>
+        <li><a href="#programmes">Programmes</a></li>
+        <li><a href="#team">Notre Équipe</a></li>
+        <li><a href="#sponsors">Commanditaires</a></li>
+        <li><a href="#contact">Nous Joindre</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Programmes</div>
+      <ul>
+        <li><a href="#programmes">Équipes Select (ZG)</a></li>
+        <li><a href="#programmes">Développement Individuel</a></li>
+        <li><a href="#programmes">Tournois au Québec</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Contact</div>
+      <ul>
+        <li><a href="mailto:info@pantherssherbrooke.com">info@pantherssherbrooke.com</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61574513832133" target="_blank">Facebook</a></li>
+        <li><a href="https://www.instagram.com/pantherssherbrooke/" target="_blank">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Panthers Sherbrooke. Tous droits réservés.</div>
+    <div class="footer-social">
+      <a href="https://www.facebook.com/profile.php?id=61574513832133" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/pantherssherbrooke/" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAVBAR
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50)
+})
+
+// HAMBURGER
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open')
+}
+
+// REVEAL
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}
+  })
+},{threshold:.15})
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>observer.observe(el))
+
+// STATS COUNTER
+const statsObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target.querySelector('.stat-num')
+      if(el&&!el.dataset.done){
+        el.dataset.done=1
+        const target=+el.dataset.target
+        const dur=1500
+        const start=performance.now()
+        const tick=now=>{
+          const p=Math.min((now-start)/dur,1)
+          el.textContent=Math.floor(p*target)
+          if(p<1)requestAnimationFrame(tick)
+          else el.textContent=target
+        }
+        requestAnimationFrame(tick)
+      }
+      statsObs.unobserve(e.target)
+    }
+  })
+},{threshold:.5})
+document.querySelectorAll('.stat-item').forEach(el=>statsObs.observe(el))
+
+// 3D TILT
+document.querySelectorAll('.tilt').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect()
+    const x=(e.clientX-r.left)/r.width-.5
+    const y=(e.clientY-r.top)/r.height-.5
+    card.style.transform=`perspective(800px) rotateY(${x*12}deg) rotateX(${-y*12}deg) translateZ(8px)`
+  })
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='perspective(800px) rotateY(0) rotateX(0) translateZ(0)'
+  })
+})
+
+// FORM
+function submitForm(e){
+  e.preventDefault()
+  const btn=e.target.querySelector('.form-submit')
+  btn.textContent='Message Envoyé!'
+  btn.style.background='#22C55E'
+  setTimeout(()=>{btn.textContent='Envoyer le Message';btn.style.background=''},3000)
+}
+
+// PARTICLES
+const canvas=document.createElement('canvas')
+canvas.style.cssText='position:absolute;inset:0;pointer-events:none;opacity:.4'
+document.querySelector('#hero').prepend(canvas)
+const ctx=canvas.getContext('2d')
+let W,H,particles=[]
+function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight}
+resize();window.addEventListener('resize',resize)
+for(let i=0;i<80;i++)particles.push({x:Math.random()*2000,y:Math.random()*1000,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*2+.5})
+function draw(){
+  ctx.clearRect(0,0,W,H)
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy
+    if(p.x<0)p.x=W;if(p.x>W)p.x=0
+    if(p.y<0)p.y=H;if(p.y>H)p.y=0
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2)
+    ctx.fillStyle='rgba(255,107,0,.6)';ctx.fill()
+  })
+  requestAnimationFrame(draw)
+}
+draw()
+</script>
+</body>
+</html>
